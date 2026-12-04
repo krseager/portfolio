@@ -1,13 +1,13 @@
 export const profile = {
   name: 'Kyle Seager',
-  title: 'Principal Software Engineer',
+  title: 'Staff Software Engineer',
   location: 'Eagle Mountain, UT',
   email: 'krseager1@gmail.com',
   linkedin: 'https://www.linkedin.com/in/kyle-seager',
   github: 'https://github.com/krseager',
   resume: '/Kyle-Seager-Resume.docx',
   summary:
-    'Principal Software Engineer with 7 years building cross-platform video playback for major streaming services (DirecTV, Sling TV) across iOS, tvOS, Android, Fire TV, Samsung (Tizen), LG, Vizio, Roku, and web. I specialize in player performance, DRM (Widevine, FairPlay), and server-side ad insertion. I contribute to open-source HLS.js, and my fixes were also adopted into Amazon’s official ExoPlayer fork. I use AI-assisted development (Claude Code, Cursor) daily.',
+    'Staff Software Engineer with 7 years building cross-platform video playback for major streaming services (DirecTV, Sling TV) across iOS, tvOS, Android, Fire TV, Samsung (Tizen), LG, Vizio, Roku, and web. I specialize in player performance, DRM (Widevine, FairPlay), and server-side ad insertion. I contribute to open-source HLS.js, and my fixes were also adopted into Amazon’s official ExoPlayer fork. I use AI-assisted development (Claude Code, Cursor) daily.',
 };
 
 export const platforms = ['iOS', 'tvOS', 'Android', 'Android TV', 'Fire TV', 'Vega OS', 'Tizen', 'LG', 'Vizio', 'Roku', 'PlayStation', 'Chromecast', 'Web'];
@@ -41,7 +41,7 @@ export const experience = [
     location: 'Remote',
     roles: [
       {
-        title: 'Principal Software Engineer',
+        title: 'Staff Software Engineer',
         dates: 'Jan 2026 – Present',
         bullets: [
           'Led technical proposals for multiple media and entertainment partners, designing architecture and defining scope, approach, and effort estimates.',
