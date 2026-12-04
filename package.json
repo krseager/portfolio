@@ -5,7 +5,8 @@
   "scripts": {
     "start": "webpack serve --mode development",
     "build": "webpack --mode production",
-    "deploy": "aws s3 sync dist s3://$S3_BUCKET --delete --exclude index.html --exclude '*.docx' --cache-control 'public,max-age=31536000,immutable' && aws s3 sync dist s3://$S3_BUCKET --exclude '*' --include index.html --include '*.docx' --cache-control 'no-cache'"
+    "deploy": "aws s3 sync dist/assets s3://$S3_BUCKET/assets --delete --cache-control 'public,max-age=31536000,immutable' && aws s3 sync dist s3://$S3_BUCKET --delete --exclude 'assets/*' --cache-control 'no-cache'",
+    "icons": "./branding/render.sh"
   },
   "browserslist": [
     "defaults"

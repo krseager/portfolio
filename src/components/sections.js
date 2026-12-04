@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { colors, fonts, space, useBreakpoint } from '../theme';
 import { useCountUp, useInView } from '../hooks';
 import HeroPlayer, { devices, dwellFor } from './HeroPlayer';
@@ -97,7 +97,15 @@ export function Hero() {
       <Container style={{ paddingTop: isMobile ? 48 : 96, paddingBottom: isMobile ? 56 : 88 }}>
         <View style={{ flexDirection: isDesktop ? 'row' : 'column', alignItems: isDesktop ? 'center' : 'stretch' }}>
           <View style={{ flex: isDesktop ? 1 : undefined, marginRight: isDesktop ? 56 : 0 }}>
-            <Eyebrow color={colors.sky}>{profile.title}</Eyebrow>
+            <View style={styles.intro}>
+              <View dataSet={{ avatarRing: true }} style={styles.avatarRing}>
+                <Image source={{ uri: '/kyle-seager.jpg' }} accessibilityLabel="Kyle Seager" style={styles.avatar} />
+              </View>
+              <View style={{ flexShrink: 1 }}>
+                <Text style={styles.introName}>{profile.name}</Text>
+                <Eyebrow color={colors.sky} style={{ marginBottom: 0 }}>{profile.title}</Eyebrow>
+              </View>
+            </View>
             <Text
               role="heading"
               aria-level={1}
@@ -470,6 +478,10 @@ export function Footer() {
 }
 
 const styles = StyleSheet.create({
+  intro: { flexDirection: 'row', alignItems: 'center', marginBottom: space.lg },
+  avatarRing: { width: 64, height: 64, borderRadius: 32, padding: 2, marginRight: space.md },
+  avatar: { width: 60, height: 60, borderRadius: 30, borderWidth: 2, borderColor: colors.canvas },
+  introName: { fontFamily: fonts.sans, fontSize: 17, fontWeight: '600', lineHeight: 22, color: colors.ink, marginBottom: 2 },
   nav: {
     position: 'sticky',
     top: 0,

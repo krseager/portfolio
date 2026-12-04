@@ -3,9 +3,53 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="description" content="Kyle Seager — Principal Software Engineer specializing in cross-platform video playback, DRM, and server-side ad insertion." />
+    <title>Kyle Seager — Principal Software Engineer · Video Playback</title>
+    <meta name="description" content="Principal Software Engineer building cross-platform video players for DirecTV, Sony, and Sling TV on 8M+ devices. Playback performance, Widevine &amp; FairPlay DRM, SSAI/SGAI, and AI-assisted engineering." />
+    <meta name="author" content="Kyle Seager" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://kyleseager.net/" />
     <meta name="theme-color" content="#ffffff" />
-    <title>Kyle Seager — Principal Software Engineer</title>
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Kyle Seager" />
+    <meta property="og:url" content="https://kyleseager.net/" />
+    <meta property="og:title" content="Kyle Seager — Principal Software Engineer" />
+    <meta property="og:description" content="Principal Software Engineer building cross-platform video players for DirecTV, Sony, and Sling TV on 8M+ devices. Playback performance, Widevine &amp; FairPlay DRM, SSAI/SGAI, and AI-assisted engineering." />
+    <meta property="og:image" content="https://kyleseager.net/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kyle Seager, Principal Software Engineer — video playback that works on every screen." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="profile:first_name" content="Kyle" />
+    <meta property="profile:last_name" content="Seager" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kyle Seager — Principal Software Engineer" />
+    <meta name="twitter:description" content="Principal Software Engineer building cross-platform video players for DirecTV, Sony, and Sling TV on 8M+ devices. Playback performance, Widevine &amp; FairPlay DRM, SSAI/SGAI, and AI-assisted engineering." />
+    <meta name="twitter:image" content="https://kyleseager.net/og-image.png" />
+    <meta name="twitter:image:alt" content="Kyle Seager, Principal Software Engineer — video playback that works on every screen." />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Kyle Seager",
+        "jobTitle": "Principal Software Engineer",
+        "url": "https://kyleseager.net/",
+        "image": "https://kyleseager.net/kyle-seager.jpg",
+        "address": { "@type": "PostalAddress", "addressLocality": "Eagle Mountain", "addressRegion": "UT", "addressCountry": "US" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Utah Valley University" },
+        "worksFor": { "@type": "Organization", "name": "FPT Software" },
+        "knowsAbout": ["Video playback", "HLS", "DASH", "Widevine", "FairPlay", "Server-side ad insertion", "ExoPlayer", "AVPlayer", "HLS.js", "Shaka Player", "React Native", "Smart TV apps"],
+        "sameAs": ["https://www.linkedin.com/in/kyle-seager", "https://github.com/krseager"]
+      }
+    </script>
     <style>
       html, body, #root { height: 100%; }
       body { margin: 0; background: #fff; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden; }
@@ -132,10 +176,20 @@
         *, *::before, *::after { animation: none !important; transition: none !important; }
         [data-reveal] { opacity: 1; transform: none; }
       }
-    </style>
+      [data-avatar-ring] { background: conic-gradient(from var(--ring-a, 0deg), #00a6f4, #e12afb, #f6339a, #00a6f4); animation: ring-spin 6s linear infinite; }
+  @property --ring-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+  @keyframes ring-spin { to { --ring-a: 360deg; } }
+</style>
   </head>
   <body>
-    <noscript>Kyle Seager — Principal Software Engineer. Enable JavaScript to view this site.</noscript>
+    <noscript>
+      <main style="font-family: system-ui, sans-serif; max-width: 720px; margin: 48px auto; padding: 0 20px; line-height: 1.6">
+        <h1>Kyle Seager — Principal Software Engineer</h1>
+        <p>I build the video players behind DirecTV, Sony, and Sling TV, running on 8M+ devices across TVs, phones, browsers, set-top boxes, and consoles, for live, VOD, and recorded content.</p>
+        <p>Focus areas: playback performance, Widevine and FairPlay DRM, SSAI/SGAI/CSAI ad insertion, ExoPlayer, AVPlayer, HLS.js, Shaka Player, and React Native.</p>
+        <p><a href="/Kyle-Seager-Resume.docx">Download résumé</a> · <a href="https://www.linkedin.com/in/kyle-seager">LinkedIn</a> · <a href="https://github.com/krseager">GitHub</a></p>
+      </main>
+    </noscript>
     <div id="root"></div>
   </body>
 </html>
