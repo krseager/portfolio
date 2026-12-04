@@ -2,13 +2,16 @@ AWSTemplateFormatVersion: '2010-09-09'
 Description: Static portfolio site on S3 + CloudFront, deployed from GitHub Actions via OIDC (no stored AWS keys).
 
 Parameters:
-  GitHubRepo:
+  GitHubSubject:
     Type: String
-    Default: krseager/portfolio
-    Description: owner/repo allowed to deploy
-  GitHubBranch:
+    Default: 'repo:krseager@9330033/portfolio@1484100586:ref:refs/heads/main'
+    Description: Exact OIDC sub claim allowed to deploy (this repo uses GitHub immutable subjects, owner@id/repo@id)
+  DomainName:
     Type: String
-    Default: main
+    Default: kyleseager.net
+  HostedZoneId:
+    Type: AWS::Route53::HostedZone::Id
+    Description: Route 53 hosted zone for DomainName
   CreateOIDCProvider:
     Type: String
     AllowedValues: ['true', 'false']
@@ -34,6 +37,19 @@ Resources:
         ServerSideEncryptionConfiguration:
           - ServerSideEncryptionByDefault:
               SSEAlgorithm: AES256
+
+  Certificate:
+    Type: AWS::CertificateManager::Certificate
+    Properties:
+      DomainName: !Ref DomainName
+      SubjectAlternativeNames:
+        - !Sub 'www.${DomainName}'
+      ValidationMethod: DNS
+      DomainValidationOptions:
+        - DomainName: !Ref DomainName
+          HostedZoneId: !Ref HostedZoneId
+        - DomainName: !Sub 'www.${DomainName}'
+          HostedZoneId: !Ref HostedZoneId
 
   OriginAccessControl:
     Type: AWS::CloudFront::OriginAccessControl
@@ -69,6 +85,13 @@ Resources:
       DistributionConfig:
         Enabled: true
         Comment: Kyle Seager portfolio
+        Aliases:
+          - !Ref DomainName
+          - !Sub 'www.${DomainName}'
+        ViewerCertificate:
+          AcmCertificateArn: !Ref Certificate
+          SslSupportMethod: sni-only
+          MinimumProtocolVersion: TLSv1.2_2021
         DefaultRootObject: index.html
         HttpVersion: http2and3
         PriceClass: PriceClass_100
@@ -128,7 +151,7 @@ Resources:
             Condition:
               StringEquals:
                 token.actions.githubusercontent.com:aud: sts.amazonaws.com
-                token.actions.githubusercontent.com:sub: !Sub 'repo:${GitHubRepo}:ref:refs/heads/${GitHubBranch}'
+                token.actions.githubusercontent.com:sub: !Ref GitHubSubject
       Policies:
         - PolicyName: publish-site
           PolicyDocument:
@@ -147,9 +170,48 @@ Resources:
                 Action: cloudfront:CreateInvalidation
                 Resource: !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${Distribution}'
 
+  ApexIPv4:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Ref DomainName
+      Type: A
+      AliasTarget:
+        DNSName: !GetAtt Distribution.DomainName
+        HostedZoneId: Z2FDTNDATAQYW2
+  ApexIPv6:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Ref DomainName
+      Type: AAAA
+      AliasTarget:
+        DNSName: !GetAtt Distribution.DomainName
+        HostedZoneId: Z2FDTNDATAQYW2
+  WwwIPv4:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Sub 'www.${DomainName}'
+      Type: A
+      AliasTarget:
+        DNSName: !GetAtt Distribution.DomainName
+        HostedZoneId: Z2FDTNDATAQYW2
+  WwwIPv6:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Sub 'www.${DomainName}'
+      Type: AAAA
+      AliasTarget:
+        DNSName: !GetAtt Distribution.DomainName
+        HostedZoneId: Z2FDTNDATAQYW2
+
 Outputs:
   SiteUrl:
-    Value: !Sub 'https://${Distribution.DomainName}'
+    Value: !Sub 'https://${DomainName}'
+  CloudFrontDomain:
+    Value: !GetAtt Distribution.DomainName
   S3Bucket:
     Value: !Ref SiteBucket
   CloudFrontDistributionId:

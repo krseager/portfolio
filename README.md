@@ -16,4 +16,4 @@ Every push to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/dep
 
 AWS access uses GitHub OIDC: the workflow assumes an IAM role that only trusts this repository's `main` branch, so no AWS keys are stored anywhere. The infrastructure (private S3 bucket, CloudFront with origin access control, deploy role) is defined in [`infra/aws.yml`](infra/aws.yml).
 
-Repository variables used by the workflow: `AWS_ROLE_ARN`, `AWS_REGION`, `S3_BUCKET`, `CLOUDFRONT_DISTRIBUTION_ID`.
+Repository secrets used by the workflow: `AWS_ROLE_ARN`, `AWS_REGION`, `S3_BUCKET`, `CLOUDFRONT_DISTRIBUTION_ID`.
