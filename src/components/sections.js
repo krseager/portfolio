@@ -220,9 +220,6 @@ export function SelectedWork() {
               <View dataSet={{ accentBar: true }} style={[styles.accentBar, { backgroundColor: accent }]} />
               <View style={styles.workTop}>
                 <Text style={[styles.workNum, { color: accent }]}>{String(i + 1).padStart(2, '0')}</Text>
-                <Text dataSet={{ arrow: true }} style={[styles.workArrow, { color: accent }]}>
-                  ↗
-                </Text>
               </View>
               <Text role="heading" aria-level={3} style={styles.workTitle}>
                 {w.title}
@@ -249,14 +246,13 @@ export function Experience() {
         role="tab"
         aria-selected={active}
         onPress={() => setSel(i)}
-        style={({ hovered, focused }) => [
+        style={({ hovered }) => [
           isDesktop ? styles.tabV : styles.tabH,
           isDesktop
             ? { borderLeftColor: active ? accents[i % 3] : colors.hairline, backgroundColor: hovered && !active ? colors.canvasSoft : 'transparent' }
             : active
               ? { backgroundColor: colors.ink }
               : hovered && { backgroundColor: colors.hairline },
-          focused && styles.focus,
         ]}
       >
         <Text style={[styles.tabTitle, { color: active ? (isDesktop ? colors.ink : colors.onPrimary) : colors.inkSoft }]}>
@@ -282,7 +278,13 @@ export function Experience() {
             {tabs}
           </View>
         ) : (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} dataSet={{ noscrollbar: true }} style={{ marginBottom: space.xl }}>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            dataSet={{ noscrollbar: true }}
+            style={{ margin: -4, marginBottom: space.xl - 4 }}
+            contentContainerStyle={{ padding: 4 }}
+          >
             <View role="tablist" style={{ flexDirection: 'row' }}>
               {tabs}
             </View>
@@ -434,11 +436,10 @@ export function Contact() {
               href={href}
               hrefAttrs={external ? { target: '_blank', rel: 'noopener noreferrer' } : undefined}
               role="link"
-              style={({ hovered, focused }) => [
+              style={({ hovered }) => [
                 styles.contactRow,
                 { flexDirection: isMobile ? 'column' : 'row', alignItems: isMobile ? 'flex-start' : 'center' },
                 hovered && { backgroundColor: colors.canvasSoft },
-                focused && styles.focus,
               ]}
             >
               {({ hovered }) => (
@@ -519,7 +520,6 @@ const styles = StyleSheet.create({
   accentBar: { position: 'absolute', top: 0, left: 0, right: 0, height: 3 },
   workTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   workNum: { fontFamily: fonts.mono, fontSize: 12, fontWeight: '600', letterSpacing: 1.2 },
-  workArrow: { fontFamily: fonts.sans, fontSize: 20 },
   workTitle: { fontFamily: fonts.sans, fontSize: 24, lineHeight: 32, fontWeight: '500', letterSpacing: -0.6, color: colors.ink, marginTop: space.xl },
   workBody: { fontFamily: fonts.sans, fontSize: 16, lineHeight: 26, color: colors.inkMuted, marginTop: space.xs },
   tabV: { borderLeftWidth: 2, paddingVertical: space.sm, paddingHorizontal: space.lg, marginBottom: 2 },
@@ -532,7 +532,6 @@ const styles = StyleSheet.create({
     boxShadow: 'inset 0 0 0 1px rgba(3,7,18,0.1)',
   },
   tabTitle: { fontFamily: fonts.sans, fontSize: 15, lineHeight: 24, fontWeight: '500', whiteSpace: 'nowrap' },
-  focus: { outlineStyle: 'solid', outlineWidth: 2, outlineColor: colors.sky, outlineOffset: 2 },
   hairTop: { borderTopWidth: 1, borderTopColor: colors.hairline },
   company: { fontFamily: fonts.sans, fontSize: 24, lineHeight: 32, fontWeight: '500', color: colors.ink, letterSpacing: -0.6 },
   roleHead: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', marginBottom: space.xxs },

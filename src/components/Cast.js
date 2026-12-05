@@ -60,7 +60,7 @@ export default function Cast() {
                   role="tab"
                   aria-selected={active}
                   onPress={() => setMode(k)}
-                  style={({ focused }) => [styles.segBtn, active && styles.segActive, focused && styles.focus]}
+                  style={[styles.segBtn, active && styles.segActive]}
                 >
                   <Icon path={modes[k].path} size={14} color={active ? '#fff' : colors.inkMuted} />
                   <Text style={[styles.segText, { color: active ? colors.onPrimary : colors.inkMuted }]}>{k}</Text>
@@ -180,7 +180,6 @@ const styles = StyleSheet.create({
   segBtn: { height: 34, paddingHorizontal: 16, borderRadius: radius.full, flexDirection: 'row', alignItems: 'center' },
   segActive: { backgroundColor: colors.ink },
   segText: { fontFamily: fonts.sans, fontSize: 14, fontWeight: '600', marginLeft: 8 },
-  focus: { outlineStyle: 'solid', outlineWidth: 2, outlineColor: colors.sky, outlineOffset: 2 },
   line: { fontFamily: fonts.sans, fontSize: 16, lineHeight: 26, color: colors.inkMuted, marginTop: space.lg },
   stageFrame: { borderWidth: 8, borderColor: colors.hairline, borderRadius: 24 },
   stage: { borderRadius: 16, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },

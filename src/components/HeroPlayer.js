@@ -268,10 +268,9 @@ export default function HeroPlayer({ index, onSelect, height }) {
               role="button"
               aria-pressed={active}
               onPress={() => onSelect(i)}
-              style={({ hovered, focused }) => [
+              style={({ hovered }) => [
                 styles.chip,
                 active ? styles.chipActive : hovered && { backgroundColor: colors.hairline },
-                focused && styles.focus,
               ]}
             >
               <Text style={[styles.chipText, { color: active ? colors.onPrimary : colors.ink }]}>{d.label}</Text>
@@ -384,6 +383,5 @@ const styles = StyleSheet.create({
   },
   chipActive: { backgroundColor: colors.ink, boxShadow: 'none' },
   chipText: { fontFamily: fonts.sans, fontSize: 13, fontWeight: '500' },
-  focus: { outlineStyle: 'solid', outlineWidth: 2, outlineColor: colors.sky, outlineOffset: 2 },
   hint: { fontFamily: fonts.mono, fontSize: 11, color: colors.inkFaint, textAlign: 'center', marginTop: space.xxs },
 });

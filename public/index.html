@@ -179,6 +179,8 @@
       [data-avatar-ring] { background: conic-gradient(from var(--ring-a, 0deg), #00a6f4, #e12afb, #f6339a, #00a6f4); animation: ring-spin 6s linear infinite; }
   @property --ring-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
   @keyframes ring-spin { to { --ring-a: 360deg; } }
+  :focus { outline: none; }
+  :focus-visible { outline: 2px solid #00a6f4; outline-offset: 2px; }
 </style>
   </head>
   <body>

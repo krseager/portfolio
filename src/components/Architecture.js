@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors, fonts, space, useBreakpoint } from '../theme';
-import { useInterval } from '../hooks';
 import { HairlineGrid, Section, SectionHeading, Tag } from './ui';
 
 const layers = [
@@ -34,8 +33,6 @@ const accents = [colors.sky, colors.pink, colors.fuchsia];
 function Stack() {
   const { isMobile } = useBreakpoint();
   const [active, setActive] = useState(0);
-  const [auto, setAuto] = useState(true);
-  useInterval(() => setActive((a) => (a + 1) % layers.length), 900, auto);
 
   return (
     <View style={styles.stackFrame}>
@@ -52,14 +49,9 @@ function Stack() {
                 </View>
               ) : null}
               <Pressable
-                onHoverIn={() => {
-                  setAuto(false);
-                  setActive(i);
-                }}
-                onPress={() => {
-                  setAuto(false);
-                  setActive(i);
-                }}
+                onHoverIn={() => setActive(i)}
+                onFocus={() => setActive(i)}
+                onPress={() => setActive(i)}
                 style={[
                   styles.layer,
                   { flexDirection: isMobile ? 'column' : 'row', alignItems: isMobile ? 'flex-start' : 'center' },

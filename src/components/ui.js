@@ -80,11 +80,10 @@ export function Button({ href, children, variant = 'primary', download, external
       href={href}
       hrefAttrs={hrefAttrs}
       role="link"
-      style={({ hovered, focused }) => [
+      style={({ hovered }) => [
         styles.button,
         primary ? styles.buttonPrimary : styles.buttonSecondary,
         hovered && (primary ? { backgroundColor: '#1f2430' } : { backgroundColor: colors.canvasSoft }),
-        focused && styles.focus,
       ]}
     >
       <Text style={[styles.buttonText, { color: primary ? colors.onPrimary : colors.ink }]}>{children}</Text>
@@ -98,7 +97,7 @@ export function TextLink({ href, children, external, style }) {
       href={href}
       hrefAttrs={external ? { target: '_blank', rel: 'noopener noreferrer' } : undefined}
       role="link"
-      style={({ focused }) => [focused && styles.focus, { borderRadius: 2 }]}
+      style={{ borderRadius: 2 }}
     >
       {({ hovered }) => (
         <Text style={[styles.link, hovered && styles.linkHover, style]}>{children}</Text>
@@ -176,7 +175,6 @@ const styles = StyleSheet.create({
   buttonPrimary: { backgroundColor: colors.primary },
   buttonSecondary: { backgroundColor: colors.canvas, boxShadow: 'inset 0 0 0 1px rgba(3,7,18,0.1)' },
   buttonText: { fontFamily: fonts.sans, fontSize: 14, fontWeight: '600', lineHeight: 24 },
-  focus: { outlineStyle: 'solid', outlineWidth: 2, outlineColor: colors.sky, outlineOffset: 2 },
   link: {
     fontFamily: fonts.sans,
     fontSize: 14,
