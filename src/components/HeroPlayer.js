@@ -126,11 +126,20 @@ export default function HeroPlayer({ index, onSelect, height }) {
   const isWeb = device.key === 'web';
   const v = device.variants[variant] || device.variants[0];
   const compact = f.w < 250;
-  const lineH = compact ? 12 : 15;
+  const innerW = f.w - 2 * f.b;
+  const narrow = innerW < 170;
+  const inset = Math.max(narrow ? 6 : 10, Math.round((f.r - f.b) * 0.4));
+  const statPad = narrow ? 6 : 8;
+  const keyPad = narrow ? 5 : 8;
+  const fontSize = Math.min(compact ? 8.5 : 10, (innerW - 2 * inset - 2 * statPad) / ((keyPad + 9) * 0.6));
+  const lineH = Math.round(fontSize * 1.4);
   const badgeH = (f.w < 200 ? 13 : 16) * 1.25 + 12;
   const innerH = f.h - 2 * f.b - (device.key === 'web' ? 26 : 0);
-  const statLines = [5, 3].find((n) => innerH >= 22 + n * lineH + 8 + badgeH + 36) ?? 2;
-  const statsBottom = 22 + statLines * lineH;
+  const ctlPad = Math.max(12, Math.round((f.r - f.b) * 0.45));
+  const ctlFont = narrow ? { fontSize: 8, letterSpacing: 0.4 } : null;
+  const statsTop = inset + 12;
+  const statLines = [5, 3].find((n) => innerH >= statsTop + n * lineH + 8 + badgeH + 36) ?? 2;
+  const statsBottom = statsTop + statLines * lineH;
   const clearStats = (innerH - badgeH) / 2 < statsBottom + 8;
 
   return (
@@ -192,21 +201,21 @@ export default function HeroPlayer({ index, onSelect, height }) {
                       </Text>
                     </View>
                   </View>
-                    <View pointerEvents="none" style={styles.stats}>
+                    <View pointerEvents="none" style={[styles.stats, { top: inset, left: inset, paddingHorizontal: statPad }]}>
                       {[
                         ['drm', v.drm],
                         ['res', v.res],
-                        ['bitrate', `${tick.mbps.toFixed(1)} Mbps`],
-                        ['buffer', `${tick.buffer.toFixed(1)}s`],
-                        ['dropped', '0'],
+                        [narrow ? 'rate' : 'bitrate', `${tick.mbps.toFixed(1)} Mbps`],
+                        [narrow ? 'buf' : 'buffer', `${tick.buffer.toFixed(1)}s`],
+                        [narrow ? 'drop' : 'dropped', '0'],
                       ].slice(0, statLines).map(([k, val]) => (
-                        <Text key={k} style={[styles.statLine, compact && { fontSize: 8.5, lineHeight: 12 }]} numberOfLines={1}>
-                          <Text style={{ color: colors.skyLine }}>{k.padEnd(8, ' ')}</Text>
+                        <Text key={k} style={[styles.statLine, { fontSize, lineHeight: lineH }]} numberOfLines={1}>
+                          <Text style={{ color: colors.skyLine }}>{k.padEnd(keyPad, ' ')}</Text>
                           {val}
                         </Text>
                       ))}
                     </View>
-                  <View pointerEvents="none" style={styles.controls}>
+                  <View pointerEvents="none" style={[styles.controls, { paddingHorizontal: ctlPad, paddingBottom: Math.max(10, ctlPad - 4) }]}>
                     <View style={styles.track}>
                       <View dataSet={{ bar: true }} style={[styles.buffered, { width: `${tick.buffered * 100}%` }]} />
                       <View dataSet={{ bar: true }} style={[styles.played, { width: `${tick.progress * 100}%` }]} />
@@ -216,10 +225,10 @@ export default function HeroPlayer({ index, onSelect, height }) {
                     </View>
                     <View style={styles.liveRow}>
                       <View style={[styles.liveDot, { backgroundColor: content === 'LIVE' ? '#ef4444' : colors.skyLine }]} />
-                      <Text key={content} dataSet={{ badge: true }} style={styles.liveText}>
+                      <Text key={content} dataSet={{ badge: true }} style={[styles.liveText, ctlFont]} numberOfLines={1}>
                         {content}
                       </Text>
-                      <Text style={styles.time}> · SSAI</Text>
+                      <Text style={[styles.time, ctlFont]} numberOfLines={1}> · SSAI</Text>
                     </View>
                   </View>
                 </View>
