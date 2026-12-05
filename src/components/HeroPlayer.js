@@ -126,6 +126,12 @@ export default function HeroPlayer({ index, onSelect, height }) {
   const isWeb = device.key === 'web';
   const v = device.variants[variant] || device.variants[0];
   const compact = f.w < 250;
+  const lineH = compact ? 12 : 15;
+  const badgeH = (f.w < 200 ? 13 : 16) * 1.25 + 12;
+  const innerH = f.h - 2 * f.b - (device.key === 'web' ? 26 : 0);
+  const statLines = [5, 3].find((n) => innerH >= 22 + n * lineH + 8 + badgeH + 36) ?? 2;
+  const statsBottom = 22 + statLines * lineH;
+  const clearStats = (innerH - badgeH) / 2 < statsBottom + 8;
 
   return (
     <View>
@@ -179,7 +185,7 @@ export default function HeroPlayer({ index, onSelect, height }) {
                   </View>
                 </View>
                 <View pointerEvents="none" style={[styles.overlay, { top: isWeb ? 26 : 0 }]}>
-                  <View style={styles.center}>
+                  <View style={[styles.center, clearStats && { paddingTop: statsBottom + 8, paddingBottom: 36 }]}>
                     <View key={`badge-${index}-${variant}`} dataSet={{ badge: true }} style={styles.badge}>
                       <Text style={[styles.badgeText, { fontSize: f.w < 200 ? 13 : 16 }]} numberOfLines={1}>
                         {v.platform}
@@ -193,7 +199,7 @@ export default function HeroPlayer({ index, onSelect, height }) {
                         ['bitrate', `${tick.mbps.toFixed(1)} Mbps`],
                         ['buffer', `${tick.buffer.toFixed(1)}s`],
                         ['dropped', '0'],
-                      ].map(([k, val]) => (
+                      ].slice(0, statLines).map(([k, val]) => (
                         <Text key={k} style={[styles.statLine, compact && { fontSize: 8.5, lineHeight: 12 }]} numberOfLines={1}>
                           <Text style={{ color: colors.skyLine }}>{k.padEnd(8, ' ')}</Text>
                           {val}
